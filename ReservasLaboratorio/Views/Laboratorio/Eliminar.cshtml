@@ -1,0 +1,44 @@
+﻿@model ReservasLaboratorio.Models.Laboratorio
+@{
+    ViewBag.Title = "Eliminar Laboratorio";
+}
+
+<h2>¿Eliminar este laboratorio?</h2>
+
+<p>
+    <strong>Nombre:</strong>
+    @Model.NombreLaboratorio
+</p>
+
+<p>
+    <strong>Capacidad:</strong>
+    @Model.Capacidad personas
+</p>
+
+<p>
+    <strong>Ubicación:</strong>
+    @Model.Ubicacion
+</p>
+
+<p>
+    <strong>Estado:</strong>
+    @Model.Estado
+</p>
+
+<form method="post">
+
+    <input type="hidden"
+           name="IdLaboratorio"
+           value="@Model.IdLaboratorio" />
+
+    <button type="submit"
+            class="btn btn-danger">
+        Sí, eliminar
+    </button>
+
+    <a href="/Laboratorio/Index"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

@@ -1,0 +1,76 @@
+﻿@model IEnumerable<ReservasLaboratorio.Models.Reserva>
+@{
+    ViewBag.Title = "Reservas";
+}
+
+<h2>Reservas</h2>
+
+<a href="/Reserva/Crear"
+   class="btn btn-primary mb-3">
+    Nueva Reserva
+</a>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Laboratorio</th>
+            <th>Fecha</th>
+            <th>Hora Inicio</th>
+            <th>Hora Término</th>
+            <th>Motivo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var r in Model)
+        {
+            <tr>
+
+                <td>@r.IdReserva</td>
+
+                <td>@r.NombreEstudiante</td>
+
+                <td>@r.NombreLaboratorio</td>
+
+                <td>
+                    @r.FechaReserva.ToString("dd/MM/yyyy")
+                </td>
+
+                <td>
+                    @r.HoraInicio.ToString(@"hh\:mm")
+                </td>
+
+                <td>
+                    @r.HoraTermino.ToString(@"hh\:mm")
+                </td>
+
+                <td>@r.Motivo</td>
+
+                <td>@r.EstadoReserva</td>
+
+                <td>
+
+                    <a href="/Reserva/Editar/@r.IdReserva"
+                       class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+
+                    <a href="/Reserva/Eliminar/@r.IdReserva"
+                       class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

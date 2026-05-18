@@ -1,0 +1,75 @@
+﻿@model ReservasLaboratorio.Models.Laboratorio
+@{
+    ViewBag.Title = "Editar Laboratorio";
+}
+
+<h2>Editar Laboratorio</h2>
+
+<form method="post">
+
+    <input type="hidden"
+           name="IdLaboratorio"
+           value="@Model.IdLaboratorio" />
+
+    <div class="form-group">
+        <label>Nombre Laboratorio</label>
+
+        <input type="text"
+               name="NombreLaboratorio"
+               value="@Model.NombreLaboratorio"
+               class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Capacidad</label>
+
+        <input type="number"
+               name="Capacidad"
+               value="@Model.Capacidad"
+               class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Ubicación</label>
+
+        <input type="text"
+               name="Ubicacion"
+               value="@Model.Ubicacion"
+               class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Estado</label>
+
+        <select name="Estado"
+                class="form-control">
+
+            <option value="Disponible"
+                    @(Model.Estado == "Disponible" ? "selected" : "")>
+                Disponible
+            </option>
+
+            <option value="Mantención"
+                    @(Model.Estado == "Mantención" ? "selected" : "")>
+                Mantención
+            </option>
+
+            <option value="Ocupado"
+                    @(Model.Estado == "Ocupado" ? "selected" : "")>
+                Ocupado
+            </option>
+
+        </select>
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Guardar
+    </button>
+
+    <a href="/Laboratorio/Index"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
